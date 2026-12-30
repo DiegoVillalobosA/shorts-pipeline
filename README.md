@@ -1,16 +1,27 @@
 # shorts-pipeline
 
-**An AI-operated pipeline that turns hours of live-stream video into vertical Shorts, and a calibrated "humor gate" that decides which moments deserve one.**
+**A pipeline that turns hours of live-stream video into vertical Shorts, and a calibrated "humor gate" that decides which moments deserve one.**
 
 [![tests](https://github.com/DiegoVillalobosA/shorts-pipeline/actions/workflows/tests.yml/badge.svg)](https://github.com/DiegoVillalobosA/shorts-pipeline/actions)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![deps](https://img.shields.io/badge/dependencies-stdlib%20only-green)
 
-I run a Shorts channel where **everything is produced with Claude**: finding
-moments, judging them, subtitling, sound design, ffmpeg rendering, quality review,
-scheduling and post-mortems. I only publish and rate the result. This repo holds
-the engine and the lessons that came out of running it. Streamer footage is
-**not** included.
+I run a Shorts channel, and this is the pipeline behind it. The idea is mine, and
+so are the requirements and the decisions about how it should work. I directed AI
+coding agents (mainly Claude), which wrote the code and run the daily steps:
+finding moments, scoring them, subtitles, sound, ffmpeg rendering and quality
+checks. I rate the clips, decide what changes when something doesn't work, and
+publish every Short myself. This repo holds the engine and the lessons that came
+out of running it. Streamer footage is **not** included.
+
+### Who did what
+
+| Me | AI agents, under my direction |
+|---|---|
+| The idea, the research and the requirements | Wrote the code and the tests |
+| Deciding what makes a clip worth posting | Fill the scorecard from frames and transcript |
+| Rating clips from 1 to 5; those ratings recalibrate the score | Render, caption and check each clip |
+| Approving and publishing every Short | Run the scheduled daily search |
 
 ```text
 VOD + chat ─► peak detection ─► candidates ─► HUMOR GATE ─► 9:16 montage ─► QA gates ─► frame review ─► human: publish + rate

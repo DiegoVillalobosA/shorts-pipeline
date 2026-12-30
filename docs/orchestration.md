@@ -1,9 +1,9 @@
-# Orchestration: Claude as the operator
+# Orchestration: how I direct the AI agents
 
-This project is built and run *with* Claude rather than only *about* it. Script,
-code, rules, scheduling, quality review and even the analysis of why a Short did
-or did not work are done by Claude threads; the human decides taste and presses
-Publish.
+I came up with the project, set its requirements and make the decisions. Claude
+threads do the execution: they write the code, run the schedule, check quality and
+analyse why a Short did or did not work. I review that work, rate the clips and
+publish them myself.
 
 ## One orchestrator, many short-lived threads
 
